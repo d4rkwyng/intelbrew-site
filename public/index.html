@@ -53,7 +53,7 @@
     <ul>
       <li>An <strong>Intel Mac</strong> (not Apple Silicon).</li>
       <li><strong>macOS 14 Sonoma or newer</strong> (natively, or through OpenCore Legacy Patcher).</li>
-      <li><strong>Not a Core 2 or Penryn CPU.</strong> Most Macs from 2010-2011 on work; a few Core i3 models don't.</li>
+      <li><strong>Not a Core 2, Penryn or Nehalem CPU.</strong> Most Macs from 2010-2011 on work; a few Core i3 models don't.</li>
       <li>Apple's <strong>Command Line Tools</strong>. If you don't have them, run <code>xcode-select --install</code>.</li>
     </ul>
     <p>The installer checks all of these and stops, without changing anything, if one is missing.</p>
@@ -128,7 +128,7 @@
     <div>
       <h3><code>brew install --cask</code> says "No Cask with this name exists"</h3>
       <p>Casks leave API mode too, so tap them once: <code>brew tap homebrew/cask</code>
-      (about 620 MB). The installer offers this (default No), or run it with <code>--casks</code>:
+      (about 620 MB). The installer offers this (default Yes), or run it with <code>--casks</code>:
       <code>curl -fsSL https://intelbrew.sh | bash -s -- --casks</code>.
       Intelbrew does not build or test casks: they are upstream app downloads, each with its
       own macOS minimum.</p>
