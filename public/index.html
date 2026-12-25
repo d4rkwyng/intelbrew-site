@@ -73,9 +73,10 @@
     <h2 id="h-see">What you'll see</h2>
     <ol>
       <li>If you already have Homebrew, a choice: press <kbd>Enter</kbd> to switch it in place and keep your installed packages.</li>
+      <li>If casks are off, a question about enabling them (a one-time download of about 620 MB). Press <strong>Enter</strong> for yes or type <code>n</code> to skip.</li>
       <li>A list of every change it will make. Type <code>yes</code> and press <kbd>Enter</kbd> to go ahead. Anything else stops it with nothing changed.</li>
       <li>Possibly your Mac password, if it needs to create folders in <code>/usr/local</code>. Nothing shows on screen while you type it; that's normal.</li>
-      <li>A one-time download of about 1.3 GB (roughly 5-15 minutes).</li>
+      <li>A one-time download of about 1.5 GB (roughly 5-15 minutes).</li>
       <li>A boxed <strong>ACTION NEEDED</strong> note at the end: quit Terminal and open it again.</li>
     </ol>
     <p>To check it worked, in a new Terminal window run <code>brew config | grep GIT_REMOTE</code>.
@@ -96,16 +97,17 @@
     <table>
       <thead><tr><th scope="col">Formula</th><th scope="col">With a bottle</th><th scope="col">Build from source</th></tr></thead>
       <tbody>
-        <tr><td><code>llvm</code> 23.1.5</td><td>pour</td><td>3 h 16 min</td></tr>
-        <tr><td><code>rust</code> 1.100.0</td><td>pour</td><td>25 min</td></tr>
-        <tr><td><code>node@24</code> 24.22.2</td><td>pour</td><td>15.5 min</td></tr>
-        <tr><td><code>python@3.14</code> 3.14.9</td><td>pour</td><td>4.3 min</td></tr>
+        <tr><td><code>llvm</code> 23.1.8</td><td>pour</td><td>3 h 48 min</td></tr>
+        <tr><td><code>qtwebengine</code> 6.140.1</td><td>pour</td><td>1 h 43 min</td></tr>
+        <tr><td><code>rust</code> 1.100.1</td><td>pour</td><td>32 min</td></tr>
+        <tr><td><code>node@24</code> 24.24.0</td><td>pour</td><td>15.6 min</td></tr>
       </tbody>
     </table>
     </div>
-    <p>Coverage: the top 1,000 formulae by installs, plus their dependencies, about 1,370 formulae.
-    877 bottles published so far (as of December 8, 2026), about 30 new formulae a night.
-    Coverage is partial right now.</p>
+    <p>Coverage: the top 1,000 formulae by installs, plus everything they need. About 97% of that
+    top 1,000 install without compiling, from an Intelbrew bottle or one of Homebrew's that still
+    works on Intel (measured 25 December 2026). 1,025 formulae have an Intelbrew bottle;
+    <a href="https://mindtricks.io/projects/intelbrew#numbers">today's count</a> is updated daily.</p>
   </div>
 </section>
 
@@ -117,7 +119,7 @@
     a fork of homebrew-core with x86_64 Sonoma bottles on its GitHub Releases, rebuilt daily.
     Homebrew uses it in git mode, set by three lines in your shell profile. Homebrew itself
     comes from a small fork, <a href="https://github.com/d4rkwyng/brew">d4rkwyng/brew</a>:
-    each upstream release plus one patch for the Intel warning.</p>
+    each upstream release plus a few small Intel changes.</p>
   </div>
 </section>
 
@@ -140,20 +142,31 @@
     <img class="px art" src="/img/turtle.png?v=2" alt="Pixel-art turtle in an orange hard hat" width="128" height="128">
     <div>
       <h3>Why is a formula building from source?</h3>
-      <p>There's no Intelbrew bottle for it, yet or ever. It may be outside the top set, still
-      in the rebuild backlog, held at its last working version after an Intel build broke,
-      dropped after 8 weeks stuck, or not buildable on our Sonoma builder (for example
-      because it needs a full Xcode). Formulae that depend on an unbuildable one get no
+      <p>There's no Intel bottle for that version, yet or ever. It may be outside the set we
+      build, newer than the last nightly build (try again in a day), held at its last working
+      version after an Intel build broke, dropped after 8 weeks stuck, or not buildable on
+      macOS Sonoma (for example <code>swift</code> and <code>semgrep</code>). Formulae that depend on an unbuildable one get no
       bottle either.</p>
     </div>
+  </div>
+
+  <div class="faq plain">
+    <h3>Python fails on Sequoia or Tahoe</h3>
+    <p>The usual messages are <code>Library not loaded: ... libexpat.1.dylib</code> or
+    <code>ValueError: invalid literal for int() with base 10: ''</code>. Run
+    <code>brew install expat</code>. The permanent fix ships with our next Homebrew release.</p>
   </div>
 
   <div class="faq plain">
     <h3>How do I go back to upstream Homebrew?</h3>
     <p>Remove the three <code>export</code> lines from your shell profile, open a new terminal, and run:</p>
     <pre><code>git -C "$(brew --repository)" remote set-url origin https://github.com/Homebrew/brew
-brew update</code></pre>
-    <p>Optionally, delete the core clone: <code>brew untap homebrew/core</code>.</p>
+git -C "$(brew --repository)" remote set-head origin --auto
+git -C "$(brew --repository)" branch -D intelbrew 2&gt;/dev/null
+brew update
+brew untap homebrew/core</code></pre>
+    <p>The last line removes Intelbrew's copy of homebrew/core, which upstream Homebrew doesn't need.
+    <a href="https://github.com/d4rkwyng/intelbrew#how-do-i-go-back-to-upstream-homebrew">More detail</a>.</p>
   </div>
 </section>
 
