@@ -59,10 +59,10 @@
     <p>The installer checks all of these and stops, without changing anything, if one is missing.</p>
     <h3 id="h-which-macs">Which Macs</h3>
     <ul>
-      <li><strong>Tested:</strong> a 2019 Mac Pro on Tahoe and Sequoia, a Mac Pro (Late 2013, Intel Xeon E5, Ivy Bridge-EP), macOS 15 Sequoia via OpenCore Legacy Patcher, and the builder, a macOS Sonoma VM.</li>
-      <li><strong>Packages checked on clean VMs (December 2026):</strong> 488 on macOS 14 Sonoma, 488 on macOS 15 Sequoia and 1,023 on macOS 26 Tahoe. Each got an install and Homebrew's own test. Most passed both, not all. Some Python tools on Sequoia and Tahoe also need <code>expat</code>. The installer has added it since December 25, 2026; if you set up Intelbrew before that, run <code>brew install expat</code>.</li>
-      <li><strong>Expected to work:</strong> macOS 14 or newer on a Westmere-or-newer Intel CPU. That's the Intel Macs Apple supports on <a href="https://support.apple.com/en-us/105113">Sonoma</a> (MacBook Pro and MacBook Air 2018 and later, iMac 2019 and later, iMac Pro, Mac mini 2018, Mac Pro 2019), and OpenCore Legacy Patcher Macs from about 2011 on, except a few Core i3 models. One tested so far: the 2013 Mac Pro.</li>
-      <li><strong>Edge or out:</strong> Westmere CPUs (some 2010 Macs) are at the edge, untested. Nehalem (2009-2010) and Core i3 models without AES-NI: the installer stops. Core 2 and Penryn are out for now; an older-CPU build is under investigation. macOS 13 and older are out. Apple Silicon doesn't need Intelbrew.</li>
+      <li><strong>Tested:</strong> a 2019 Mac Pro in regular use with Intelbrew (Tahoe and Sequoia), a Mac Pro (Late 2013, Intel Xeon E5, Ivy Bridge-EP), macOS 15 Sequoia via OpenCore Legacy Patcher, and the builder, a macOS Sonoma VM.</li>
+      <li><strong>Packages checked on clean VMs (December 2026):</strong> 488 on macOS 14 Sonoma, 488 on macOS 15 Sequoia and 1,023 on macOS 26 Tahoe. Each got an install and Homebrew's own test. Most passed both, not all.</li>
+      <li><strong>Expected to work:</strong> macOS 14 or newer on a Westmere-or-newer Intel CPU. That's the Intel Macs Apple supports on <a href="https://support.apple.com/en-us/105113">Sonoma</a> (MacBook Pro and MacBook Air 2018 and later, iMac 2019 and later, iMac Pro, Mac mini 2018, Mac Pro 2019), and OpenCore Legacy Patcher Macs from about 2011 on, except a few Core i3 models.</li>
+      <li><strong>Edge or out:</strong> Westmere CPUs (some 2010 Macs) are at the edge, untested. Nehalem (2009-2010) and Core i3 models without AES-NI: the installer stops. Core 2 and Penryn are out. macOS 13 and older are out. Apple Silicon doesn't need Intelbrew.</li>
     </ul>
     <p>Tried it on something on this list, or off it? <a href="https://github.com/d4rkwyng/intelbrew/issues">Tell us what works</a>.</p>
   </div>
@@ -98,16 +98,16 @@
     <table>
       <thead><tr><th scope="col">Formula</th><th scope="col">With a bottle</th><th scope="col">Build from source</th></tr></thead>
       <tbody>
-        <tr><td><code>llvm</code> 23.1.8</td><td>pour</td><td>3 h 48 min</td></tr>
-        <tr><td><code>qtwebengine</code> 6.140.1</td><td>pour</td><td>1 h 43 min</td></tr>
-        <tr><td><code>rust</code> 1.100.1</td><td>pour</td><td>32 min</td></tr>
-        <tr><td><code>node@24</code> 24.24.0</td><td>pour</td><td>15.6 min</td></tr>
+        <tr><td><code>llvm</code></td><td>pour</td><td>3 h 48 min</td></tr>
+        <tr><td><code>qtwebengine</code></td><td>pour</td><td>1 h 43 min</td></tr>
+        <tr><td><code>rust</code></td><td>pour</td><td>32 min</td></tr>
+        <tr><td><code>node@24</code></td><td>pour</td><td>15.6 min</td></tr>
       </tbody>
     </table>
     </div>
     <p>Coverage: the top 1,000 formulae by installs, plus everything they need. About 97% of that
     top 1,000 install without compiling, from an Intelbrew bottle or one of Homebrew's that still
-    works on Intel (measured 25 December 2026). 1,024 formulae have an Intelbrew bottle;
+    works on Intel (measured 25 December 2026). Over 1,000 formulae have an Intelbrew bottle;
     <a href="https://mindtricks.io/projects/intelbrew#numbers">today's count</a> is updated daily.</p>
   </div>
 </section>
@@ -164,7 +164,7 @@
     <p>The usual messages are <code>Library not loaded: ... libexpat.1.dylib</code> or
     <code>ValueError: invalid literal for int() with base 10: ''</code>. Run
     <code>brew install expat</code>. The installer has done this on new setups since
-    December 25, 2026. The permanent fix ships with our next Homebrew release.</p>
+    December 25, 2026.</p>
   </div>
 
   <div class="faq plain">
