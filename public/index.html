@@ -162,9 +162,9 @@
   <div class="faq plain">
     <h3>Python fails on Sequoia or Tahoe</h3>
     <p>The usual messages are <code>Library not loaded: ... libexpat.1.dylib</code> or
-    <code>ValueError: invalid literal for int() with base 10: ''</code>. Run
-    <code>brew install expat</code>. The installer has done this on new setups since
-    December 25, 2026.</p>
+    <code>ValueError: invalid literal for int() with base 10: ''</code>. Fixed in
+    our Homebrew 7.0.23 and later (December 28, 2026): new installs get <code>expat</code>
+    automatically. If you still see it, run <code>brew install expat</code>.</p>
   </div>
 
   <div class="faq plain">
